@@ -1,0 +1,47 @@
+/* ===== Игровая комната ===== */
+:root.cy{--pan:var(--W)}
+#cy{position:absolute;left:50%;top:50%;width:var(--W);aspect-ratio:16/9;transform:translate(calc(-50% + var(--pan) - var(--W)),-50%);transform-origin:50% 90%;font-size:calc(var(--W)/100);visibility:hidden;transition:transform 1.3s cubic-bezier(.5,0,.15,1),visibility 0s 1.3s;--px:0;--py:0;--wa:#1b0d3a;--wb:#08031a;--glow:255,47,214}
+:root.cy #cy{visibility:visible;transition:transform 1.3s cubic-bezier(.5,0,.15,1),visibility 0s 0s}
+:root.cy #stage{visibility:hidden;transition:filter .3s,transform 1.3s cubic-bezier(.5,0,.15,1),visibility 0s 1.3s}
+#cy .floor{background:repeating-linear-gradient(90deg,rgba(0,240,255,.12) 0 .12em,transparent .12em 7em),linear-gradient(#1a0b30,#06020f);box-shadow:0 -.3em 2em rgba(255,47,214,.35)}
+.cled{left:-4em;top:0;width:108em;height:.6em;--d:0;background:linear-gradient(90deg,#ff2fd6,#00f0ff,#b6ff00,#ff2fd6) 0 0/200% 100%;animation:ledm 6s linear infinite;box-shadow:0 0 2em .6em rgba(255,47,214,.55)}
+@keyframes ledm{to{background-position:200% 0}}
+.cwin{left:8em;top:7em;width:28em;height:25em;--d:1;border:1em solid #1a1030;box-shadow:0 0 3em rgba(255,47,214,.5),inset 0 0 1em #000}.cwin svg,.pc svg,.crug svg{width:100%;height:100%;display:block;overflow:visible}
+.cneon{left:62em;top:12em;--d:1.4;pointer-events:none}.cneon span{font:800 6em/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.08em;color:#e8fcff;text-shadow:0 0 .1em #fff,0 0 .3em #00f0ff,0 0 .8em #00f0ff,0 0 1.6em #00f0ff;animation:nn 5s infinite}
+.crug{left:22em;top:47em;width:56em;height:8em;--d:2.6}
+.pc{left:24em;top:31.5em;width:52em;height:21.4em;--d:3;cursor:pointer;outline:0}.pc svg{transition:filter .4s}.pc:hover svg,.pc:focus-visible svg{filter:brightness(1.2) drop-shadow(0 0 1em rgba(0,240,255,.7))}
+.scr{animation:lf 2s infinite alternate}
+.clg{left:15em;top:10em;width:70em;height:45em;pointer-events:none;background:radial-gradient(closest-side,rgba(255,47,214,.28),rgba(0,240,255,.1) 60%,transparent);animation:lf 4s infinite alternate}
+#nvC{left:12px}#nvH{right:12px;opacity:0;pointer-events:none}
+:root.lib #nvC,:root.cy #nvC,:root.cy #nvR{opacity:0;pointer-events:none}:root.cy #nvH{opacity:.85;pointer-events:auto}
+/* окно компьютера */
+#pcm{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;background:rgba(5,0,15,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .4s,visibility 0s .4s}
+#pcm.open{visibility:visible;opacity:1;transition:opacity .4s}
+.pcs{width:min(560px,96vw);max-height:96vh;overflow:auto;padding:16px;border-radius:14px;background:#0a0420;border:2px solid #00f0ff;box-shadow:0 0 40px rgba(0,240,255,.45),0 0 90px rgba(255,47,214,.3);font-family:ui-monospace,Menlo,Consolas,monospace}
+.pcs header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#00f0ff;text-shadow:0 0 8px #00f0ff}.pcs header .bt{margin-left:6px;padding:6px 12px}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pgb{font:inherit;color:#fff;padding:16px;border-radius:10px;border:1px solid #ff2fd6;background:linear-gradient(160deg,#2a0a4a,#0a0420);cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;transition:transform .2s,box-shadow .2s}.pgb:hover{transform:translateY(-4px);box-shadow:0 0 18px #ff2fd6}
+.pgb b{font-size:34px;font-weight:400}.pgb span{font-weight:700;color:#00f0ff}.pgb small{opacity:.75;font-size:12px}
+#pcb canvas{display:block;width:100%;max-width:400px;margin:0 auto;border:1px solid #00f0ff;border-radius:8px;background:#06020f;touch-action:none}
+.pi{text-align:center;color:#b6ff00;margin:8px 0;font-size:14px;min-height:1.4em}
+.hg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:300px;margin:10px auto}
+.hx{font:700 18px ui-monospace,monospace;padding:10px 0;border-radius:6px;border:1px solid #333;background:#10063a;color:#556;cursor:pointer}.hx.on{color:#00f0ff;border-color:#00f0ff;box-shadow:0 0 8px rgba(0,240,255,.5)}.hx.u{background:#2a0a4a;color:#ff2fd6;border-color:#ff2fd6;pointer-events:none}
+
+.cwin{overflow:hidden}.cwin:after{content:"";position:absolute;inset:-3em 0 0 0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 .9em,rgba(170,220,255,.35) .9em 1em);background-size:3em 3em;animation:rainm .4s linear infinite}@keyframes rainm{to{transform:translateY(3em)}}
+.cpost{width:8em;height:11em;--d:1.1;filter:drop-shadow(0 0 .6em rgba(255,47,214,.5))}.cpost svg,.cshelf svg,.cable svg,.cplant svg,.holo svg{width:100%;height:100%;display:block}
+.cshelf{left:38em;top:20.5em;width:22em;height:5em;--d:1.2;filter:drop-shadow(0 0 .5em rgba(0,240,255,.4))}
+.cable{left:36em;top:0;width:40em;height:8em;--d:.6;pointer-events:none}
+.crack{left:86em;top:20em;width:11em;height:30em;--d:2.2;border:.5em solid #1d0f33;border-radius:.6em;background:#0a0420;box-shadow:0 0 2em rgba(0,240,255,.35),inset 0 0 1em #000;display:flex;flex-direction:column;justify-content:space-around;padding:.6em}
+.crack div{height:2.6em;border-radius:.3em;background:#14072e;border:1px solid #3a1c66;display:flex;align-items:center;gap:.4em;padding:0 .6em}.crack i{width:.7em;height:.7em;border-radius:50%;animation:tw 1.2s infinite}
+.cplant{left:3em;top:37em;width:8em;height:14em;--d:2.8;filter:drop-shadow(0 0 .6em rgba(182,255,0,.35))}
+.holo{left:79em;top:38.5em;width:7em;height:10.5em;--d:2.8;pointer-events:none}.hb{transform-box:fill-box;transform-origin:50% 50%;animation:hob 3s infinite alternate ease-in-out}@keyframes hob{to{transform:translateY(1em) scale(1.08)}}
+.pgb.lv{align-items:center;text-align:center}
+
+.cpost,.cshelf,.crack,.cplant,.holo,.cneon{transition:filter .3s}.cpost:hover,.cshelf:hover,.crack:hover,.cplant:hover,.holo:hover{filter:brightness(1.3) drop-shadow(0 0 .8em rgba(0,240,255,.7))}
+.cpost.p,.cshelf.p,.crack.p,.cplant.p,.holo.p{animation:cwob .6s}@keyframes cwob{25%{rotate:-5deg}60%{rotate:4deg}}
+.cneon.off span{animation:none;opacity:.18;text-shadow:none}.cwin.nr:after{display:none}
+
+
+.cpost,.cshelf,.cplant{filter:none}
+#pcm{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(5,0,15,.9)}
+#cy .l{will-change:auto}
